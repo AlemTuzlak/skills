@@ -1,0 +1,181 @@
+<!doctype html>
+<!--
+  YouTube thumbnail template: words
+  A still 1280x720 HyperFrames composition. One big picture sits on a bright
+  background, with the logo as a sticker on its corner. 3 to 5 huge words
+  are at the bottom. The words add to the title. They do not repeat it.
+
+  Tokens (replace all of them before the render):
+    {{logo}}        Path of the logo, for example assets/logo.png. A square
+                    PNG with a transparent background looks best.
+    {{picture}}     Path of the picture, for example assets/picture.png. The
+                    picture fills a 16:9 card, and the card cuts off the parts
+                    that do not fit. A full video frame fits exactly. To show
+                    a part of a frame, crop that part to 16:9 first.
+    {{words}}       The first words, in white, for example IT'S AN. The
+                    template shows all words in capital letters. Write & as
+                    &amp;. Leave it empty to show only the marked words.
+    {{mark}}        The last word or two, in a colored box, for example
+                    ORCHESTRATOR. Leave it empty for no box.
+    {{bg}}          Background color, bright, for example #7c3aed.
+    {{glow}}        Color of the light spot on the background, for example
+                    #c4b5fd.
+    {{text}}        Color of the words, for example #ffffff.
+    {{accent}}      Color of the box behind the marked words, for example
+                    #facc15.
+    {{accentText}}  Color of the marked words, for example #0d0e14.
+
+  A line holds about 12 letters. The words wrap onto more lines when they do
+  not fit, and each new line makes the card smaller. Keep the words on 1 or
+  2 lines. A word longer than one line breaks in the middle, so use shorter
+  words.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <style>
+      :root {
+        --bg: {{bg}};
+        --glow: {{glow}};
+        --text: {{text}};
+        --accent: {{accent}};
+        --accent-text: {{accentText}};
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        isolation: isolate;
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto;
+        row-gap: 26px;
+        padding: 40px 64px 38px;
+      }
+      #bg {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          radial-gradient(
+            ellipse at 50% 50%,
+            transparent 55%,
+            color-mix(in srgb, var(--bg), black 60%) 100%
+          ),
+          radial-gradient(
+            circle at 40% 36%,
+            color-mix(in srgb, var(--glow) 55%, transparent),
+            transparent 45%
+          ),
+          linear-gradient(
+            135deg,
+            color-mix(in srgb, var(--bg), white 8%) 0%,
+            var(--bg) 45%,
+            color-mix(in srgb, var(--bg), black 25%) 100%
+          );
+      }
+      #stage {
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #card {
+        position: relative;
+        height: 100%;
+        max-height: 440px;
+        aspect-ratio: 16 / 9;
+        padding: 7px;
+        border-radius: 30px;
+        background: #ffffff;
+        transform: translateX(-70px) rotate(-3deg);
+        box-shadow: 0 36px 90px rgba(0, 0, 0, 0.45);
+      }
+      #picture {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 23px;
+      }
+      /* The sticker grows and shrinks with the card. A logo file often has an
+         empty margin, so the logo can look smaller than this box. */
+      #logo {
+        position: absolute;
+        top: -6%;
+        right: -28%;
+        height: 80%;
+        aspect-ratio: 1 / 1;
+        object-fit: contain;
+        transform: rotate(12deg);
+        filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.5));
+      }
+      #words {
+        justify-self: center;
+        max-width: 1000px;
+        font-size: 112px;
+        font-weight: 900;
+        line-height: 1.02;
+        letter-spacing: -0.01em;
+        text-align: center;
+        text-transform: uppercase;
+        text-wrap: balance;
+        overflow-wrap: break-word;
+        color: var(--text);
+        text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+      }
+      #mark {
+        display: inline-block;
+        padding: 0.04em 0.16em 0.08em;
+        border-radius: 0.09em;
+        background: var(--accent);
+        color: var(--accent-text);
+        text-shadow: none;
+        transform: rotate(-1.5deg);
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+      }
+      #plain:empty,
+      #mark:empty {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="thumb"
+      data-start="0"
+      data-duration="1"
+      data-width="1280"
+      data-height="720"
+      data-no-timeline
+    >
+      <div id="bg"></div>
+      <div id="stage">
+        <div id="card">
+          <img id="picture" src="{{picture}}" alt="" />
+          <img id="logo" src="{{logo}}" alt="" />
+        </div>
+      </div>
+      <p id="words">
+        <span id="plain">{{words}}</span> <span id="mark">{{mark}}</span>
+      </p>
+    </div>
+  </body>
+</html>

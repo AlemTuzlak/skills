@@ -261,6 +261,20 @@
         "skills/youtube-copy"
       ],
       "talksTo": []
+    },
+    {
+      "id": "youtube-publish",
+      "owns": [
+        "skills/youtube-publish"
+      ],
+      "talksTo": []
+    },
+    {
+      "id": "youtube-thumbnail",
+      "owns": [
+        "skills/youtube-thumbnail"
+      ],
+      "talksTo": []
     }
   ]
 }

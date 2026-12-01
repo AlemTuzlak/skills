@@ -1,0 +1,172 @@
+<!doctype html>
+<!--
+  YouTube thumbnail template: face-words
+  A still 1280x720 HyperFrames composition. 3 to 5 huge words are on the
+  left, and a face in a circle is on the right. A small logo sits on the
+  edge of the circle. The words add to the title. They do not repeat it.
+
+  Tokens (replace all of them before the render):
+    {{face}}        Path of the face picture, for example assets/face.png: a
+                    square crop of a video frame, with the face in the middle.
+                    The circle cuts off the corners and about 3% of each side.
+                    With no face, put a square picture or a logo here.
+    {{logo}}        Path of the logo, for example assets/logo.png. A square
+                    PNG with a transparent background looks best.
+    {{words}}       The first words, in white, for example WHERE IS. The
+                    template shows all words in capital letters. Write & as
+                    &amp;. Leave it empty to show only the marked words.
+    {{mark}}        The last word or two, in a colored box, for example
+                    T3 CODE?. Leave it empty for no box.
+    {{bg}}          Background color, dark, for example #111827.
+    {{glow}}        Color of the ring and of the glow behind the face, for
+                    example #f97316.
+    {{text}}        Color of the words, for example #ffffff.
+    {{accent}}      Color of the box behind the marked words, for example
+                    #f97316.
+    {{accentText}}  Color of the marked words, for example #111827.
+
+  A line holds about 9 letters. The words wrap onto more lines when they do
+  not fit. Keep them on 2 or 3 lines. A word longer than one line breaks in
+  the middle, so use shorter words.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <style>
+      :root {
+        --bg: {{bg}};
+        --glow: {{glow}};
+        --text: {{text}};
+        --accent: {{accent}};
+        --accent-text: {{accentText}};
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        isolation: isolate;
+        display: flex;
+        align-items: center;
+        gap: 44px;
+        padding: 0 56px 0 64px;
+      }
+      #bg {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          radial-gradient(
+            circle at 77% 50%,
+            color-mix(in srgb, var(--glow) 42%, transparent),
+            transparent 42%
+          ),
+          radial-gradient(
+            circle at 15% 15%,
+            rgba(255, 255, 255, 0.07),
+            transparent 40%
+          ),
+          var(--bg);
+      }
+      #words {
+        flex: 1 1 0;
+        min-width: 0;
+        font-size: 108px;
+        font-weight: 900;
+        line-height: 1.02;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+        text-wrap: balance;
+        overflow-wrap: break-word;
+        color: var(--text);
+        text-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+      }
+      #mark {
+        display: inline-block;
+        padding: 0.04em 0.16em 0.08em;
+        border-radius: 0.09em;
+        background: var(--accent);
+        color: var(--accent-text);
+        text-shadow: none;
+        transform: rotate(-1.5deg);
+        box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      }
+      #plain:empty,
+      #mark:empty {
+        display: none;
+      }
+      #face-slot {
+        flex: none;
+        position: relative;
+        width: 480px;
+        height: 480px;
+      }
+      #face {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        border: 12px solid var(--glow);
+        border-radius: 50%;
+        background: #222222;
+        box-shadow:
+          0 0 0 6px color-mix(in srgb, var(--bg) 90%, transparent),
+          0 30px 70px rgba(0, 0, 0, 0.6);
+      }
+      #face img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.06);
+      }
+      /* A logo file often has an empty margin, so the logo can look smaller
+         than this box. */
+      #logo {
+        position: absolute;
+        left: -36px;
+        bottom: -6px;
+        width: 160px;
+        height: 160px;
+        object-fit: contain;
+        transform: rotate(-8deg);
+        filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.65));
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="thumb"
+      data-start="0"
+      data-duration="1"
+      data-width="1280"
+      data-height="720"
+      data-no-timeline
+    >
+      <div id="bg"></div>
+      <p id="words">
+        <span id="plain">{{words}}</span> <span id="mark">{{mark}}</span>
+      </p>
+      <div id="face-slot">
+        <div id="face"><img src="{{face}}" alt="" /></div>
+        <img id="logo" src="{{logo}}" alt="" />
+      </div>
+    </div>
+  </body>
+</html>
