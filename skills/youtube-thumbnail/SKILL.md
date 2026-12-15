@@ -1,6 +1,10 @@
 ---
 name: youtube-thumbnail
 description: Use when the user wants YouTube thumbnails for a video, for example 3 different thumbnails for an A/B test in YouTube "Test & compare", with or without their face. Used standalone and by /produce-video. Triggers on "youtube thumbnail", "youtube thumbnails", "make a thumbnail", "thumbnails for my video", "thumbnail A/B test", "/youtube-thumbnail".
+metadata:
+  requires:
+    - github:heygen-com/hyperframes/skills/hyperframes
+    - github:heygen-com/hyperframes/skills/hyperframes-cli
 ---
 
 # YouTube Thumbnail

@@ -1,6 +1,9 @@
 ---
 name: slidedev-presentation
 description: Use when the user wants a Slidev deck, 2D slides, slides.md, or a conference talk that is not a 3D world. Triggers on "slidev deck", "make slides", "2D presentation". If they say "make a presentation" and do not name Slidev, Three.js, 3D, or a world, ask once: Slidev or Three.js world. Don't use for Three.js / spatial / world talks (threejs-presentation) or raw Slidev syntax (official slidev skill).
+metadata:
+  requires:
+    - AlemTuzlak/presentation
 ---
 
 # slidedev-presentation — Slidev decks

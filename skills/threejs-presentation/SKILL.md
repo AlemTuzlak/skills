@@ -1,6 +1,9 @@
 ---
 name: threejs-presentation
 description: Use when the user wants a 3D presentation, Three.js talk, world talk, or spatial deck. Triggers on "threejs presentation", "3D talk", "world talk", "presentation in 3D space". If they say "make a presentation" and do not name Slidev, Three.js, 3D, or a world, ask once: Slidev or Three.js world. Don't use for Slidev / 2D slides.md (slidedev-presentation) or raw Three.js API help.
+metadata:
+  requires:
+    - AlemTuzlak/presentation
 ---
 
 # threejs-presentation — talks in a 3D world

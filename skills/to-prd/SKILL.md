@@ -1,6 +1,9 @@
 ---
 name: to-prd
 description: Use when the user wants to write, draft, or generate a PRD after finishing work, or from a ticket, a PR, or a feature description. Triggers on /to-prd, "write a PRD", "generate a PRD", "draft a PRD", or "spec this work". Don't use for RFCs, implementation plans, or Team EEP Linear status moves.
+metadata:
+  requires:
+    - github:mattpocock/skills/skills/productivity/grill-me
 ---
 
 # To PRD

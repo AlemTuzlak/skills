@@ -1,6 +1,10 @@
 ---
 name: hyperframes-video
 description: Use when the user wants to generate a rendered promotional video (not just a script) for a PR, feature, or product change — produces a HyperFrames HTML composition, iterates with `npx hyperframes preview`, and outputs mp4 + poster for X/LinkedIn/social.
+metadata:
+  requires:
+    - github:heygen-com/hyperframes/skills/hyperframes
+    - github:heygen-com/hyperframes/skills/hyperframes-cli
 ---
 
 # HyperFrames Video

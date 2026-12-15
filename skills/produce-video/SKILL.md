@@ -1,6 +1,16 @@
 ---
 name: produce-video
 description: Use when the user wants to turn a raw talking-head or screen-share recording into a finished video and publish it to YouTube. Triggers on "produce a video", "edit my video", "edit and publish my recording", "annotate my recording", "/produce-video".
+metadata:
+  requires:
+    - AlemTuzlak/transcribe-video
+    - AlemTuzlak/youtube-copy
+    - AlemTuzlak/youtube-thumbnail
+    - AlemTuzlak/youtube-publish
+    - AlemTuzlak/social-copy
+    - AlemTuzlak/blog-post
+    - github:heygen-com/hyperframes/skills/hyperframes
+    - github:heygen-com/hyperframes/skills/hyperframes-cli
 ---
 
 # Produce Video

@@ -1,6 +1,10 @@
 ---
 name: docs
 description: Use when writing, editing, or organizing documentation, when planning what docs a feature needs, and whenever planning or implementing a new feature or change in a repo (docs ship with the code). Also use when tempted to write docs without showing the discovered readers to the user, without asking for tone, or without loading simple-english and i-have-adhd. Triggers on "write docs for X", "document this feature", "add a guide", "update the docs", "reorganize the docs", "plan feature X", "implement X", or /docs.
+metadata:
+  requires:
+    - AlemTuzlak/i-have-adhd
+    - github:AminBlg/SimpleEnglish/skills/simple-english
 ---
 
 # docs

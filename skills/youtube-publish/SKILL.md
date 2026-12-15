@@ -1,6 +1,11 @@
 ---
 name: youtube-publish
 description: Use when a finished video (often with its YouTube text and thumbnails) is ready, and the user wants it uploaded and published on YouTube through Grok Bot. Also use when the user says "publish" after a YouTube package review. Used standalone and by /produce-video. Triggers on "publish to youtube", "upload my video", "upload to youtube", "publish my video", "/youtube-publish".
+metadata:
+  requires:
+    - AlemTuzlak/transcribe-video
+    - AlemTuzlak/youtube-copy
+    - AlemTuzlak/youtube-thumbnail
 ---
 
 # YouTube Publish

@@ -1,6 +1,10 @@
 ---
 name: pr-description
 description: Use when writing a pull request title or body, when about to run gh pr create, when about to git push on a branch that already has an open PR, or when the user says /pr-description, "write the PR description", or "update the PR title". Don't use for commit messages, changelogs, or review comments.
+metadata:
+  requires:
+    - AlemTuzlak/i-have-adhd
+    - github:AminBlg/SimpleEnglish/skills/simple-english
 ---
 
 # pr-description

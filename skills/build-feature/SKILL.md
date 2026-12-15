@@ -1,6 +1,18 @@
 ---
 name: build-feature
 description: Use when the user runs /build-feature or asks to implement or build a feature end to end. Don't use when a bug is already in play, for typos, comments, formatting, docs-only work, or when the user only wants a single leaf skill.
+metadata:
+  requires:
+    - AlemTuzlak/touch-map
+    - AlemTuzlak/reuse-first
+    - AlemTuzlak/lego-plan
+    - AlemTuzlak/typescript-standards
+    - AlemTuzlak/test-hygiene
+    - AlemTuzlak/docs
+    - AlemTuzlak/fix-bug
+    - AlemTuzlak/prove-it
+    - github:mattpocock/skills/skills/productivity/grill-me
+    - github:obra/superpowers/skills/writing-plans
 ---
 
 # Build Feature

@@ -1,6 +1,15 @@
 ---
 name: marketing-pipeline
 description: Use when the user wants to run multiple marketing skills together (brief, blog post, social copy, changelog, newsletter, video script) from a single input, or when they mention "marketing pipeline", "full marketing", or "launch content"
+metadata:
+  requires:
+    - AlemTuzlak/marketing-brief
+    - AlemTuzlak/changelog
+    - AlemTuzlak/blog-post
+    - AlemTuzlak/remotion-video
+    - AlemTuzlak/newsletter
+    - AlemTuzlak/social-copy
+    - AlemTuzlak/video-script
 ---
 
 # Marketing Pipeline

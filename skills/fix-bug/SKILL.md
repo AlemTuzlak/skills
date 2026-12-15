@@ -1,6 +1,9 @@
 ---
 name: fix-bug
 description: Use when a bug is in play: a test fails, CI is red, an API returns the wrong result, a stack trace appears, or the user says it is broken or fix this. Don't use for a new feature with no failure, for types-only work, or for docs.
+metadata:
+  requires:
+    - AlemTuzlak/prove-it
 ---
 
 # Fix Bug
